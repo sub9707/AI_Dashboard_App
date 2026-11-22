@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* 클래스 기반 다크 모드 (next-themes가 <html class="dark"> 토글) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Design Tokens — AI WorkSpace Design System
+   모든 색, 반경, 폰트는 여기서만 정의한다. 컴포넌트에서 HEX 직접 사용 금지.
+   ========================================================================== */
+:root {
+  /* Neutral */
+  --background: #fafaf9;
+  --sidebar: #f3f3f1;
+  --surface: #ffffff;
+  --surface-secondary: #f5f5f4;
+  --surface-hover: #f0f0ee;
+  --border: #e7e7e5;
+  --border-strong: #d4d4d0;
+  --text-primary: #262626;
+  --text-secondary: #737373;
+  --text-muted: #a3a3a0;
+  --heading: #1f1f1f;
+
+  /* Accent — Muted Sage Green */
+  --accent: #718675;
+  --accent-hover: #627667;
+  --accent-light: #e9eee9;
+  --accent-border: #d4ded5;
+  --accent-foreground: #ffffff;
+
+  /* Semantic */
+  --success: #4d8062;
+  --warning: #b58a4a;
+  --error: #b85c55;
+  --info: #718675;
+  --success-bg: #e8f0eb;
+  --warning-bg: #f5eee3;
+  --error-bg: #f5e9e8;
+
+  /* Shape */
+  --radius-sm: 3px; /* button, input, select, badge */
+  --radius-md: 4px; /* card, dropdown */
+  --radius-lg: 5px; /* modal */
+
+  /* Shadow — Modal/Drawer 등 떠 있는 요소에만 최소한으로 */
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.08);
+  --overlay: rgb(20 20 19 / 0.32);
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --header-height: 56px;
+}
+
+.dark {
+  --background: #161615;
+  --sidebar: #1b1b1a;
+  --surface: #1f1f1e;
+  --surface-secondary: #252524;
+  --surface-hover: #2a2a29;
+  --border: #2e2e2c;
+  --border-strong: #3c3c3a;
+  --text-primary: #e5e5e3;
+  --text-secondary: #a3a3a0;
+  --text-muted: #6f6f6c;
+  --heading: #f5f5f4;
+
+  --accent: #8a9f8e;
+  --accent-hover: #9cb0a0;
+  --accent-light: #263029;
+  --accent-border: #354239;
+  --accent-foreground: #141413;
+
+  --success: #78a88a;
+  --warning: #cfa86c;
+  --error: #d4847d;
+  --info: #8a9f8e;
+  --success-bg: #1f2c24;
+  --warning-bg: #2f281d;
+  --error-bg: #321f1d;
+
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.4);
+  --overlay: rgb(0 0 0 / 0.55);
+}
+
+/* 토큰 → Tailwind 유틸리티 매핑 (bg-surface, text-secondary, border-border ...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-heading: var(--heading);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-accent-border: var(--accent-border);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-success-bg: var(--success-bg);
+  --color-warning-bg: var(--warning-bg);
+  --color-error-bg: var(--error-bg);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  --font-sans: var(--font-geist-sans), "Inter", "Pretendard", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Consolas, monospace;
+
+  /* Typography Scale (text-page, text-section, text-card, text-body, text-small, text-caption) */
+  --text-page: 24px;
+  --text-page--line-height: 32px;
+  --text-section: 18px;
+  --text-section--line-height: 26px;
+  --text-card: 15px;
+  --text-card--line-height: 22px;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent-light);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}

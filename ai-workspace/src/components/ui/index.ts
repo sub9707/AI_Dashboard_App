@@ -1,0 +1,12 @@
+// 공통 UI 컴포넌트 진입점: import { Button, Card, ... } from "@/components/ui";
+export * from "./button";
+export * from "./spinner";
+export * from "./form";
+export * from "./card";
+export * from "./badge";
+export * from "./table";
+export * from "./tabs";
+export * from "./dialog";
+export * from "./dropdown";
+export * from "./toast";
+export * from "./misc";

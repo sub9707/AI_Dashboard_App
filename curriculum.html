@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Learn 커리큘럼</title>
+<style>
+  :root {
+    --bg: #fafaf9; --card: #ffffff; --text: #262626; --heading: #1f1f1f; --sub: #737373;
+    --muted: #a3a3a0; --line: #e7e7e5; --accent: #718675; --chip: #e9eee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161615; --card: #1f1f1e; --text: #e5e5e3; --heading: #f5f5f4; --sub: #a3a3a0;
+      --muted: #6f6f6c; --line: #2e2e2c; --accent: #8a9f8e; --chip: #263029;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif; font-size: 14px; line-height: 1.55; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { margin: 0 0 4px; font-size: 24px; font-weight: 600; color: var(--heading); }
+  header p { margin: 0; color: var(--sub); }
+  .goal { margin: 20px 0 24px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+  .goal b { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+  nav a { font-size: 13px; padding: 3px 9px; border-radius: 3px; background: var(--chip); color: var(--accent); text-decoration: none; }
+  section { margin-bottom: 28px; scroll-margin-top: 16px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 2px; color: var(--heading); }
+  .goal-line { margin: 0 0 10px; font-size: 13px; color: var(--sub); }
+  ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+  li { display: grid; grid-template-columns: 40px 1fr; gap: 2px 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 0; }
+  .num { grid-row: span 2; font-weight: 600; font-size: 15px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .topic { font-weight: 600; color: var(--heading); }
+  .meta { font-size: 13px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+  footer { font-size: 13px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI Learn 커리큘럼</h1>
+    <p>웹개발자를 위한 AI Engineering 학습, 총 19개 주제</p>
+  </header>
+  <div class="goal">최종 프로젝트 <b>AI WorkSpace</b>: 기업용 AI 지식관리 및 업무 자동화 플랫폼 (<code>ai-workspace/</code>)</div>
+  <nav><a href="#p1">PART 1</a><a href="#p2">PART 2</a><a href="#p3">PART 3</a><a href="#p4">PART 4</a><a href="#p5">PART 5</a><a href="#p6">PART 6</a></nav>
+  <section id="p1">
+    <h2>PART 1. LLM 기초와 API 활용</h2>
+    <p class="goal-line">AI Assistant 기본 채팅, Streaming, Documents 요약과 Structured Output</p>
+    <ol>
+      <li><span class="num">01</span><span class="topic">LLM 아키텍처와 Token, Context Window</span><span class="meta"><span>실습: 토큰 계산기</span><code>part1-llm-basics/01-token-calculator</code></span></li>
+      <li><span class="num">02</span><span class="topic">Prompt Engineering과 Context Engineering</span><span class="meta"><span>실습: AI 문서 요약</span><code>part1-llm-basics/02-doc-summary</code></span></li>
+      <li><span class="num">03</span><span class="topic">Structured Output과 스키마 검증</span><span class="meta"><span>실습: 문서 정보 JSON 추출</span><code>part1-llm-basics/03-structured-output</code></span></li>
+      <li><span class="num">04</span><span class="topic">Function Calling, Streaming, 함수 실행 통제</span><span class="meta"><span>실습: 실시간 AI 채팅과 함수 실행</span><code>part1-llm-basics/04-function-calling-streaming</code></span></li>
+    </ol>
+  </section>
+  <section id="p2">
+    <h2>PART 2. AI 백엔드와 Provider 추상화</h2>
+    <p class="goal-line">프론트엔드와 AI 백엔드 분리, API Adapter, API Key 관리, 세션과 접근 제어</p>
+    <ol>
+      <li><span class="num">05</span><span class="topic">Next.js + FastAPI AI 서비스 아키텍처</span><span class="meta"><span>실습: 프론트엔드와 AI 백엔드 분리</span><code>part2-ai-backend/05-nextjs-fastapi</code></span></li>
+      <li><span class="num">06</span><span class="topic">LLM Provider와 API Adapter, API Key 관리</span><span class="meta"><span>실습: Gemini, Groq API 연동</span><code>part2-ai-backend/06-provider-adapter</code></span></li>
+      <li><span class="num">07</span><span class="topic">게스트 세션, 접근 제어, 요청 추적 ID</span><span class="meta"><span>실습: 게스트 세션과 대화 이력 저장</span><code>part2-ai-backend/07-guest-session</code></span></li>
+    </ol>
+  </section>
+  <section id="p3">
+    <h2>PART 3. Multi-LLM과 모델 관리</h2>
+    <p class="goal-line">모델 선택, Routing, Fallback, 사용량 제한</p>
+    <ol>
+      <li><span class="num">08</span><span class="topic">OpenRouter와 Multi-LLM 아키텍처</span><span class="meta"><span>실습: 모델 선택 기능</span><code>part3-multi-llm/08-openrouter-model-select</code></span></li>
+      <li><span class="num">09</span><span class="topic">Local LLM과 Ollama</span><span class="meta"><span>실습: 로컬 모델 연동</span><code>part3-multi-llm/09-local-llm-ollama</code></span></li>
+      <li><span class="num">10</span><span class="topic">Model Routing, Fallback, 사용량 제한</span><span class="meta"><span>실습: 모델 장애 시 자동 전환과 요청 제한</span><code>part3-multi-llm/10-routing-fallback-limits</code></span></li>
+    </ol>
+  </section>
+  <section id="p4">
+    <h2>PART 4. RAG와 Knowledge Base</h2>
+    <p class="goal-line">문서 처리 파이프라인, Embedding, Vector DB, Chunking, Hybrid Search, Reranking, 평가 세트</p>
+    <ol>
+      <li><span class="num">11</span><span class="topic">문서 업로드 검증과 비동기 처리</span><span class="meta"><span>실습: 문서 업로드와 처리 파이프라인</span><code>part4-rag/11-document-ingestion</code></span></li>
+      <li><span class="num">12</span><span class="topic">Embedding, Vector Database, 문서 격리</span><span class="meta"><span>실습: 문서 벡터 저장과 검색</span><code>part4-rag/12-embedding-vectordb</code></span></li>
+      <li><span class="num">13</span><span class="topic">Chunking, RAG Architecture, 평가 세트 구축</span><span class="meta"><span>실습: PDF 기반 질의응답</span><code>part4-rag/13-chunking-rag-eval</code></span></li>
+      <li><span class="num">14</span><span class="topic">Hybrid Search와 Reranking</span><span class="meta"><span>실습: 검색 정확도 개선</span><code>part4-rag/14-hybrid-search-rerank</code></span></li>
+    </ol>
+  </section>
+  <section id="p5">
+    <h2>PART 5. AI Agent와 MCP</h2>
+    <p class="goal-line">Tool Calling, Workflow, MCP Server, 실행 통제</p>
+    <ol>
+      <li><span class="num">15</span><span class="topic">AI Agent와 실행 통제</span><span class="meta"><span>실습: 업무 자동화 Agent</span><code>part5-agent-mcp/15-agent-execution-control</code></span></li>
+      <li><span class="num">16</span><span class="topic">LangGraph Workflow와 사람 승인</span><span class="meta"><span>실습: 다단계 작업 처리</span><code>part5-agent-mcp/16-langgraph-hitl</code></span></li>
+      <li><span class="num">17</span><span class="topic">MCP Architecture와 Server 구현, 권한 경계</span><span class="meta"><span>실습: 외부 DB와 API 연결</span><code>part5-agent-mcp/17-mcp-server</code></span></li>
+    </ol>
+  </section>
+  <section id="p6">
+    <h2>PART 6. 품질과 운영</h2>
+    <p class="goal-line">Evaluation, Observability, Monitoring, Dashboard, 보안 점검, 배포</p>
+    <ol>
+      <li><span class="num">18</span><span class="topic">LLM Evaluation, Observability, Monitoring</span><span class="meta"><span>실습: 품질, 비용, 응답 시간 모니터링</span><code>part6-quality-ops/18-evaluation-observability</code></span></li>
+      <li><span class="num">19</span><span class="topic">보안 점검과 배포</span><span class="meta"><span>실습: 보안 점검과 Docker 배포</span><code>part6-quality-ops/19-security-deploy</code></span></li>
+    </ol>
+  </section>
+  <footer>기준 경로: <code>F:\Projects\AI_learn</code></footer>
+</div>
+</body>
+</html>
