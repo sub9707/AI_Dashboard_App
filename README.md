@@ -3,21 +3,13 @@
 기존 웹개발 역량(Next.js, React, Node.js, Python, 배포)을 바탕으로
 LLM 서비스를 설계, 개발, 배포, 운영하는 역량을 만드는 19개 주제 실습 모음.
 
-최종 목표 프로젝트: **AI WorkSpace** (기업용 AI 지식관리 및 업무 자동화 플랫폼)
+최종 목표 프로젝트: **AI WorkSpace** (업무용 AI 지식관리 및 업무 자동화 플랫폼)
 주제별 실습 앱을 먼저 만들고, 결과물을 `ai-workspace/`로 통합해 나간다.
-커리큘럼 한눈에 보기: `curriculum.html`
 
 ## 원칙
-- 무료 LLM API(Gemini, Groq, OpenRouter 무료 모델)와 로컬 LLM(Ollama)을 우선 사용
-- 결제수단을 연결하지 않은 계정만 사용해 비용 상한을 0으로 유지
-- Provider Adapter와 AI 백엔드 구조를 일찍 만들어 이후 기능이 같은 기반 위에서 동작하게 함
-- 보안은 마지막에 몰아서 하지 않고, 필요해지는 주제마다 함께 다룸 (세션 07, 사용량 제한 10, 업로드 11, 문서 격리 12, Agent 통제 15~17, 최종 점검 19)
-- 평가 세트는 RAG를 시작할 때(13) 만들고, 검색 정확도와 답변 충실도를 나눠 측정
-- AI가 만든 코드는 그대로 쓰지 않고, 동작 원리를 직접 설명할 수 있을 때까지 이해
-- 주제마다 블로그 포스팅 1편 (8단계 형식, 각 폴더 README 체크리스트)
-- API Key는 항상 `.env.local`에만 두고 커밋하지 않는다
+- AI가 만든 코드는 그대로 쓰지 않고 구현해보기
 
-## 커리큘럼
+## 순서
 
 ### PART 1. LLM 기초와 API 활용
 
@@ -79,16 +71,6 @@ Evaluation, Observability, Monitoring, Dashboard, 보안 점검, 배포
 |---|---|---|---|---|
 | 18 | LLM Evaluation, Observability, Monitoring | 품질, 비용, 응답 시간 모니터링 | `part6-quality-ops/18-evaluation-observability` | ⬜ |
 | 19 | 보안 점검과 배포 | 보안 점검과 Docker 배포 | `part6-quality-ops/19-security-deploy` | ⬜ |
-
-## 최종 학습 완료 기준
-- [ ] 여러 LLM API를 교체하며 사용할 수 있다.
-- [ ] LLM을 활용한 웹 기능을 직접 구현할 수 있다.
-- [ ] 로그인 없이도 세션 단위로 데이터와 문서 접근을 격리할 수 있다.
-- [ ] RAG 기반 문서 검색 시스템을 구축하고, 검색과 답변 품질을 나눠 측정할 수 있다.
-- [ ] Function Calling과 AI Agent를 실행 통제와 함께 구현할 수 있다.
-- [ ] MCP Server를 개발하고 권한 경계를 지켜 외부 도구와 연결할 수 있다.
-- [ ] AI 서비스의 응답 품질과 비용을 요청 단위로 추적하고 관리할 수 있다.
-- [ ] 실제 서버에 배포하고 운영할 수 있다.
 
 ## 기술 스택
 - Frontend: Next.js, React, TypeScript
