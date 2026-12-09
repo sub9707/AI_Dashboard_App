@@ -24,6 +24,11 @@ const SAMPLES = [
   '{"name": "kim", "age": 30}',
 ];
 
+type ModelInfo = {
+  inputTokenLimit: number;
+  outputTokenLimit: number;
+}
+
 export default function Home() {
   const [inputState, setInputState] = useState<string>('');
   // APP STATE
@@ -31,6 +36,8 @@ export default function Home() {
   const [inputIndex, setInputIndex] = useState<number>(0);
   const [token_o200k, setToken_o200k] = useState<Tiktoken | null>(null);
   const [token_cl100k, setToken_cl100k] = useState<Tiktoken | null>(null);
+  const [modelInfo, setModelInfo] = useState<ModelInfo|null>(null);
+  const [reserve, setReserve] = useState<number>(1024);
 
   // UI STATE
   const [isGEMINILoading, setIsGEMINILoading] = useState<boolean>(false);
@@ -44,8 +51,27 @@ export default function Home() {
   // 센 뒤에 입력이 바뀌었으면 낡은 값
   const isGeminiStale = geminiResult !== null && geminiResult.text !== inputState;
 
+  // 입력 토큰 수: 낡지 않은 Gemini 값이 있으면 그걸, 없으면 o200k 추정치
+  const useGemini = geminiResult !== null && !isGeminiStale;
+  const inputTokens = useGemini ? geminiResult.tokens : tokenArr_o200k.length;
+
+  // 사용률 % = (입력 + 출력 예약) / 입력 한도
+  const usage = modelInfo ? (inputTokens + reserve) / modelInfo.inputTokenLimit * 100 : 0;
+  const isOver = usage > 100;
+
+  // 막대 폭: 각각 한도 대비 %, 합이 100을 넘지 않게
+  const limit = modelInfo?.inputTokenLimit ?? 0;
+  const inputPct = limit ? Math.min(inputTokens / limit * 100, 100) : 0;
+  const reservePct = limit ? Math.min(reserve / limit * 100, 100 - inputPct) : 0;
+
   const inputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setInputState(e.target.value);
+  }
+
+  // 출력 예약: 0 ~ 출력 한도 사이로 자른다
+  const handleReserve = (e: ChangeEvent<HTMLInputElement>) => {
+    const max = modelInfo?.outputTokenLimit ?? Infinity;
+    setReserve(Math.min(Math.max(Number(e.target.value), 0), max));
   }
 
   const inputSamples = () => {
@@ -64,7 +90,7 @@ export default function Home() {
         body: JSON.stringify({ text })
       });
       const data = await res.json();
-      if(res.ok == false) {
+      if (res.ok == false) {
         setErrorState(data.error);
         return
       }
@@ -72,12 +98,12 @@ export default function Home() {
     } catch (error) {
       console.error(error);
       setErrorState(String(error));
-    }finally{
+    } finally {
       setIsGEMINILoading(false);
     }
   }
 
-
+  // 토크나이저 호출
   useEffect(() => {
     const run = async () => {
       const tokenizer_o200k = await getTokenizer("o200k_base");
@@ -94,6 +120,27 @@ export default function Home() {
 
   }, []);
 
+  // 모델 정보 fetch
+  useEffect(() => {
+    const run = async () => {
+      try {
+        setErrorState('');
+        const res = await fetch('/api/model-info', {
+          method: 'GET'
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setErrorState(data.error);
+          return;
+        }
+        setModelInfo({inputTokenLimit:data.inputTokenLimit ,outputTokenLimit:data.outputTokenLimit})
+      } catch (error) {
+        console.error(error);
+        setErrorState(String(error));
+      }
+    }
+    run();
+  }, []);
 
   return <main className='mx-auto w-full max-w-3xl px-4 py-10 flex flex-col gap-6'>
     <h1 className='text-2xl font-bold'>토큰 계산기</h1>
@@ -152,8 +199,53 @@ export default function Home() {
       </div>
     </section>
 
-    {/* 에러 메시지. TODO: 에러가 있을 때만 표시 */}
-    <p className='text-sm text-red-600'>{String(errorState)}</p>
+    {/* 에러 메시지 */}
+    {
+      errorState && <p className='text-sm text-red-600'>{errorState}</p>
+    }
+    {/** Context Window 영역 */}
+    <section className='flex flex-col gap-3 rounded-lg border border-gray-200 p-4 dark:border-gray-800'>
+      <div className='flex items-center justify-between'>
+        <h2 className='text-sm font-semibold text-gray-500'>Context Window</h2>
+        <p className='text-xs text-gray-500 tabular-nums'>입력 한도 {modelInfo ? modelInfo.inputTokenLimit : '-'} · 출력 한도 {modelInfo ? modelInfo.outputTokenLimit : '-'}</p>
+      </div>
+
+      {/* 출력 예약 */}
+      <label className='flex items-center gap-3 text-sm'>
+        <span className='shrink-0 text-gray-500'>출력 예약</span>
+        <input type='range' min={0} value={reserve} onChange={handleReserve} max={modelInfo?.outputTokenLimit} className='w-full accent-violet-500' />
+        <input
+          type='number'
+          min={0}
+          value={reserve}
+          onChange={handleReserve}
+          max={modelInfo?.outputTokenLimit}
+          className='w-24 rounded-md border border-gray-300 bg-transparent px-2 py-1 text-right tabular-nums dark:border-gray-700'
+        />
+      </label>
+
+      {/* 사용률 막대: 입력 + 출력 예약 */}
+      <div className='flex h-4 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800'>
+        <div className='h-full bg-blue-500' style={{ width: `${inputPct}%` }} />
+        <div className='h-full bg-violet-400' style={{ width: `${reservePct}%` }} />
+      </div>
+
+      <div className='flex items-center justify-between text-xs text-gray-500'>
+        <div className='flex gap-3'>
+          {/* 범례: 입력 토큰 수와 출처 */}
+          <span className='flex items-center gap-1 tabular-nums'>
+            <span className='inline-block size-2 rounded-full bg-blue-500' />입력 {inputTokens}
+            <span className='rounded bg-gray-100 px-1 dark:bg-gray-800'>{useGemini ? 'Gemini' : '추정'}</span>
+          </span>
+          <span className='flex items-center gap-1 tabular-nums'><span className='inline-block size-2 rounded-full bg-violet-400' />출력 예약 {reserve}</span>
+        </div>
+        {/* 사용률 % */}
+        <span className={`tabular-nums ${isOver ? 'text-red-600 font-semibold' : ''}`}>{usage.toFixed(1)} %</span>
+      </div>
+
+      {/* 한도 초과 경고 */}
+      {isOver && <p className='text-sm text-red-600'>한도를 초과합니다. 입력을 줄이거나 출력 예약을 낮추세요.</p>}
+    </section>
 
     {/** 토큰 칩 영역 */}
     <section className='flex flex-col gap-2'>
